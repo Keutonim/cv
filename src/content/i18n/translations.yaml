@@ -26,15 +26,15 @@ cv:
     ru: "Контакты"
     zh: "联系方式"
   skills:
-    en: "Skills"
+    en: "Core Technical Expertise"
     ru: "Навыки"
     zh: "技能"
   experience:
-    en: "Experience"
+    en: "Professional Experience"
     ru: "Опыт"
     zh: "经验"
   achievements:
-    en: "Recognition"
+    en: "Key Highlights & Recognition"
     ru: "Достижения"
     zh: "成就"
   download:
@@ -122,7 +122,7 @@ notfound404:
 
 meta:
   description:
-    en: "Anton Pichugin — AI Systems Engineer | Agentic AI | AI Security."
+    en: "Anton Pichugin — AI Security Engineer | Agentic AI & MCP Systems Architect. Open to EU Relocation & Remote (B2B Ready)."
     ru: "CV Hub - единое место для твоего резюме."
     zh: "CV Hub — 一个展示你最新简历的地方。"
   locale:

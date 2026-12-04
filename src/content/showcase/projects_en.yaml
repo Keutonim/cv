@@ -1,69 +1,72 @@
-# Selected projects shown on the main page. Source: Anton_Pichugin_CV.docx.
-# Descriptions: writer digests (<= 20 words). Repo links verified via GitHub API (2026-11-24).
+# Selected projects shown on the main page. Source: CV.md (C:\Share), 2026-12.
+# Order follows the CV's "Selected AI & Security Projects". Repo links: github.com/Keutonim/<repo>.
 projects:
-  - slug: generaptor
-    name: GeneRaptor
+  - slug: vulndog
+    name: VulnDog
     order: 1
-    category: Agentic AI
+    category: Passive Web-Traffic Security Analyser · Open Source
     role: Author & maintainer
     description: >
-      Generalised core of the commercial 15-agent content platform; local-first
-      multi-agent article generation with research, writing and verification roles.
-    tags: [Multi-agent, MCP, LLM routing]
-    stack: [Python, MCP, AI Skills]
+      Local proxy companion for active vulnerability hunting: monitors live HTTP
+      traffic and flags signals matching 456k+ CVE/CWE patterns via embedding-based retrieval.
+    tags: [Passive analysis, Embeddings, CVE/CWE]
+    stack: [Python, Embeddings, Proxy]
     links:
       - label: GitHub
-        url: https://github.com/Keutonim/GeneRaptor
+        url: https://github.com/Keutonim/VulnDog
         type: repo
     featured: true
 
   - slug: ai-red-teaming-framework
     name: Autonomous AI Red Teaming Framework
     order: 2
-    category: AI Security
+    category: Personal Security Toolkit
     role: Author
     description: >
-      Authorised bug-bounty research framework automating discovery through
-      reporting, with custom MCP servers, specialist agents and Ghidra workflows.
+      End-to-end framework for authorized bug-bounty research across web and
+      desktop targets: discovery, controlled exploitation, privilege escalation, structured reporting.
     tags: [AI red teaming, MCP, Ghidra]
-    stack: [Custom MCP servers, AI Skills, Specialist agents]
+    stack: [MCP, webcrack, Ghidra, Python]
     links: []
 
-  - slug: vulndog
-    name: VulnDog
+  - slug: generaptor
+    name: GeneRaptor & Commercial 15-Agent Platform
     order: 3
-    category: Security tooling
-    role: Author & maintainer
+    category: Agentic AI Systems
+    role: Architect & maintainer
     description: >
-      Open-source passive traffic analyser; flags vulnerability-class signals via
-      embeddings, forwards alerts to higher-level agents; not a validator.
-    tags: [Passive analysis, Embeddings, CVE/CWE]
-    stack: [Python, Embeddings, Knowledge base]
+      Commercial platform of 15 specialized AI agents for research, long-form
+      content, visual assets and CMS publishing; generalized local-first core published as GeneRaptor.
+    tags: [Multi-agent, MCP, LLM routing]
+    stack: [Python, MCP, Multi-LLM]
     links:
       - label: GitHub
-        url: https://github.com/Keutonim/VulnDog
+        url: https://github.com/Keutonim/GeneRaptor
         type: repo
 
-  - slug: vuln-knowledge-graph
-    name: Graph-Based Vulnerability Knowledge System
+  - slug: synapse
+    name: Synapse
     order: 4
-    category: Knowledge engineering
+    category: Graph-Based Knowledge & Vulnerability System
     role: Author
     description: >
-      Neo4j vulnerability knowledge graph with custom MCP server and librarian
-      agent; graph queries plus semantic search.
-    tags: [Knowledge graph, MCP, Semantic search]
-    stack: [Neo4j, MCP, Embeddings]
-    links: []
+      Local-first knowledge base that turns structured records into a searchable
+      graph (Neo4j, SurrealDB) with hybrid BM25 + vector search and a read-only MCP server.
+    tags: [Knowledge graph, MCP, Hybrid search]
+    stack: [Neo4j, SurrealDB, MCP]
+    links:
+      - label: GitHub
+        url: https://github.com/Keutonim/Synapse
+        type: repo
 
-  - slug: software-protection
-    name: Private Software Protection Project
+  - slug: enterprise-app-protection
+    name: Enterprise Application Protection Suite
     order: 5
-    category: Application security
-    role: Author
+    category: Private Commercial Project
+    role: Security & backend architect
     description: >
-      Private project: hardware-bound licensing, subscription issuance,
-      prompt-attack controls, cloud AI assistant; details not public.
+      Hardware-bound licensing, server-side subscription issuance, expiring auth
+      tokens and prompt-attack controls for an AI-backed desktop/cloud product; details not public.
     tags: [Licensing, Prompt-attack controls, Anomaly detection]
-    stack: [Full-stack, Hardware-bound licensing, Expiring tokens]
+    stack: []
     links: []

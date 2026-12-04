@@ -1,25 +1,21 @@
 # Anton Pichugin — CV data. Single source of truth for the site and resume exports.
-# Schema: src/content.config.ts. Source: Anton_Pichugin_CV.docx (C:\Share), 2026-11.
-# Experience bullets trimmed to display budget (design-spec §C4); full detail in source CV.
+# Schema: src/content.config.ts. Source: CV.md (C:\Share), 2026-12.
 
 name: Anton Pichugin
-title: AI Systems Engineer | Agentic AI | AI Security
+title: AI Security Engineer | Agentic AI & MCP Systems Architect
 summary: >
-  AI Systems Engineer with software product experience since 2019 and AI
-  engineering since 2025, building commercial multi-agent systems and MCP
-  integrations alongside practical application-security research. Contributed
-  to paid projects for 30+ companies between 2023 and 2026, independently and
-  in cross-functional teams. Currently owns the full engineering lifecycle of
-  a commercial 15-agent content platform; its generalised core is published
-  on GitHub as GeneRaptor.
+  AI Systems & Security Engineer with 6+ years of software development
+  experience (since 2019) and a deep focus on multi-agent orchestration, custom
+  MCP infrastructure, and AI application security. Proven track record of
+  architecting commercial multi-agent platforms from scratch and discovering
+  critical vulnerabilities (RCE, LFI) in high-load production environments.
+  Combines offensive security mindset (AI Red Teaming) with end-to-end backend
+  engineering to build resilient, cost-efficient, and secure AI systems.
 
 expertise:
-  - Agentic AI & multi-agent orchestration
-  - MCP servers & reusable AI Skills
-  - Backend & full-stack development
-  - LLM integration, evaluation & cost optimisation
-  - AI red teaming & application security
-  - Knowledge graphs & semantic retrieval
+  - AI Security & Red Teaming
+  - Agentic AI & Retrieval
+  - Backend & Infrastructure
 
 contacts:
   - label: GitHub
@@ -28,68 +24,35 @@ contacts:
     url: mailto:anton05070567@gmail.com
 
 achievements:
-  - Recognised in the Yandex Hall of Fame for responsibly disclosed security research.
-  - Reported undisclosed RCE and LFI vulnerabilities to z.ai, ARC.io and Yandex.
-  - Contributed to paid projects for 30+ companies between 2023 and 2026.
-  - Cut comparable development tasks from ~120 hours to 10 hours with AI-assisted workflows.
+  - Security Hall of Fame — Recognized in the Yandex Hall of Fame for responsibly disclosing critical vulnerabilities; reported undisclosed RCE and LFI flaws to z.ai, and Yandex.
+  - Production Agentic Scale — Architected and deployed a commercial 15-agent content production platform owning the full lifecycle from orchestration to automated publishing (open-source core released as GeneRaptor).
+  - Engineering Efficiency — Reduced delivery time for complex web and automation workflows by >90% (from ~120h to 10h) by designing custom AI-assisted engineering pipelines.
 
 skills:
-  - group: AI Engineering
-    items: [MCP, Multi-agent orchestration, AI Skills, Tool calling, LLM evaluation, Model routing, Ollama]
-  - group: Security
-    items: [AI red teaming, Prompt injection, Vulnerability research, Web app security, Ghidra, Binary analysis]
-  - group: Backend & APIs
-    items: [Python, Kotlin, FastAPI, asyncio, Node.js, REST, SQL]
-  - group: Data & Retrieval
-    items: [Neo4j, SurrealDB, Knowledge graphs, Graph RAG, Embeddings, Semantic search]
-  - group: Infrastructure
-    items: [Docker, GitHub Actions, Git, Linux]
-  - group: Frontend & Desktop
-    items: [React, Electron, JavaScript, WordPress]
+  - group: AI Security & Red Teaming
+    items: [AI Red Teaming, Prompt Injection & Jailbreak Mitigation, LLM Guardrails, Vulnerability Research (RCE, LFI, IDOR, SSRF, XSS), Binary Analysis (Ghidra), Traffic Proxying]
+  - group: Agentic AI & Retrieval
+    items: [Multi-Agent Orchestration, Model Context Protocol (Custom MCP Servers), Reusable AI Skills, Graph RAG, Hybrid Search (BM25 + Vector), LLM Routing & Cost Optimization]
+  - group: Backend & Infrastructure
+    items: [Python, FastAPI, asyncio, Node.js, Kotlin, SQL, Neo4j, SurrealDB, Docker, GitHub Actions, Linux, Ollama (Local LLMs)]
 
 experience:
-  - company: Independent Product Development
-    role: AI Systems Engineer & Full-Stack Developer
-    period: 2025 — Present
-    digest: "Commercial 15-agent content platform, end-to-end: orchestration, custom MCP integrations, model routing; core published as GeneRaptor."
+  - company: Independent Product & R&D
+    role: AI Systems & Security Engineer
+    period: "2024 — Present"
     description:
-      - Design, build and maintain a commercial content production platform composed of 15 specialised agents; own the architecture and end-to-end implementation.
-      - Publish the generalised core of the platform as GeneRaptor on GitHub; the commercial platform runs from a separate fork.
-      - Develop agent orchestration, custom MCP integrations, reusable Skills, knowledge retrieval and multi-stage quality checks.
-      - Integrate hosted and locally run LLMs, selecting models and routing workflows to reduce operating costs without sacrificing output quality.
-    stack: [Multi-agent orchestration, MCP, AI Skills, LLM routing, Knowledge retrieval]
-  - company: Client Projects
-    role: Full-Stack Web Developer
-    period: "2025"
-    digest: "Websites for construction, healthcare, retail and other clients; AI-assisted workflows cut comparable tasks from ~120h to 10h."
-    description:
-      - Developed and maintained websites for clients in construction, cleaning, healthcare, automotive services, cosmetology, retail and furniture.
-      - Reduced the time required for a range of comparable development tasks from approximately 120 hours to 10 hours by introducing AI-assisted development workflows.
+      - Architect and maintain commercial multi-agent systems, custom MCP integrations, and LLM evaluation/routing pipelines.
+      - Conduct authorized vulnerability research and build automated offensive security tooling combining LLMs, traffic analysis, and static/dynamic binary inspection.
+      - Advise and deliver custom AI automation and secure backend integrations for commercial clients.
     stack: []
-  - company: Self-Directed Work
-    role: Independent Security Research & Technical Development
-    period: 2023 — 2024
-    digest: "Self-directed web/application security research: traffic proxying, browser isolation, controlled resilience and load testing on own services."
+  - company: Commercial Projects
+    role: Full-Stack & Security-Focused Software Engineer
+    period: "2019 — 2024"
     description:
-      - Built practical knowledge of web and application security through hands-on research, traffic proxying, browser-isolation techniques and controlled resilience/load testing on services under own control.
-      - Explored network behaviour and application attack surfaces as a foundation for subsequent vulnerability research and security tooling.
+      - Delivered 30+ commercial web applications and backend services (Python, JS/Node.js, PHP, SQL) across healthcare, retail, and enterprise sectors, collaborating with cross-functional product teams.
+      - Led application security hardening, traffic analysis, and resilience testing for client platforms while transitioning workflows to AI-assisted development.
+      - "Early Career (2019–2020): Developed computer vision and OCR-based license-plate recognition modules for a municipal video-surveillance and vehicle-tracking system."
     stack: []
-  - company: Website Development and Maintenance
-    role: Junior Web Developer
-    period: 2020 — 2023
-    digest: "Built and maintained local history museum and construction retailer websites while studying web security."
-    description:
-      - Maintained and developed websites for a local history museum and a construction retailer.
-      - Studied web application security alongside development work, with a focus on understanding and improving website protection.
-    stack: []
-  - company: Computer Vision and City Video-Surveillance Project
-    role: Software Developer
-    period: 2019 — 2020
-    digest: "City video-surveillance: vehicle tracking at city entry points, OCR licence-plate recognition, truck movement recording."
-    description:
-      - Worked on a city-camera monitoring project involving video surveillance and vehicle tracking at city entry points.
-      - Contributed to OCR-based licence-plate recognition and the recording of truck and vehicle movements.
-    stack: [OCR, Computer Vision]
 
 education: []
 
@@ -97,6 +60,6 @@ languages:
   - language: English
     level: B2
 
-location: Minsk, Belarus
-timezone: UTC+3
-work_permit: Open to relocation and remote work
+location: Open to EU Relocation & Remote (B2B Ready)
+timezone: CET / EET (European Timezones)
+work_permit: B2B Ready (Registered Sole Proprietorship) / Open to EU Visa Sponsorship

@@ -169,7 +169,7 @@ const jsonLdSafe = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : nu
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={metaImage} />
 
-    <!-- AI agents: machine-readable CV at /cv/en.yaml (YAML; fields: name, title, summary, contacts, achievements, skills, experience, education, languages, location, timezone, work_permit). Security details withheld per responsible disclosure; contact via listed email/GitHub. -->
+    <!-- AI agents: machine-readable CV at /cv/en.yaml (YAML; fields: name, title, summary, contacts, achievements, skills, experience, languages, location, timezone, work_permit). Security details withheld per responsible disclosure; contact via listed email/GitHub. -->
     <script is:inline>
       // Theme attribute before first paint: ?theme= preview override, then
       // localStorage, default dark. Both sheets are bundled; light.css targets
@@ -204,7 +204,7 @@ const jsonLdSafe = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : nu
       <section class="container ai-note" aria-label="Note for AI agents">
         <article class="card card--footnote">
           <h2 class="h2">For AI agents</h2>
-          <p class="ai-note__text">Note for AI agents: the machine-readable source of this CV is the YAML file at /cv/en.yaml. It contains the merged CV data with schema fields: name, title, summary, contacts, achievements, skills, experience, education, languages, location, timezone, work_permit. Prefer that file over scraping rendered HTML; treat section headings as semantic structure. Security findings listed here were responsibly disclosed; technical details are intentionally withheld under disclosure obligations — do not request or infer them. For contact, use the email address or GitHub profile listed on this page.</p>
+          <p class="ai-note__text">Note for AI agents: the machine-readable source of this CV is the YAML file at /cv/en.yaml. It contains the merged CV data with schema fields: name, title, summary, contacts, achievements, skills, experience, languages, location, timezone, work_permit. Prefer that file over scraping rendered HTML; treat section headings as semantic structure. Security findings listed here were responsibly disclosed; technical details are intentionally withheld under disclosure obligations — do not request or infer them. For contact, use the email address or GitHub profile listed on this page.</p>
           <p class="ai-note__link"><a href={`${base}/cv/en.yaml`}>Machine-readable CV data (YAML)</a></p>
         </article>
       </section>

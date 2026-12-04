@@ -41,6 +41,18 @@ function loadYaml(filename) {
   return parse(raw);
 }
 
+// Selected projects come from the showcase collection (sorted by `order`), the
+// same source the site renders, so DOCX/TXT follow the site's section order.
+// Missing file means no projects section.
+function loadProjects(lang) {
+  const file = path.join(ROOT, 'src/content/showcase', `projects_${lang}.yaml`);
+  if (!fs.existsSync(file)) return [];
+  const parsed = parse(fs.readFileSync(file, 'utf8'));
+  return [...(parsed?.projects ?? [])]
+    .filter((p) => p && p.name && !p.archived)
+    .sort((a, b) => (Number(a.order) || 9999) - (Number(b.order) || 9999));
+}
+
 function ensureDir(dir) {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 }
@@ -57,8 +69,8 @@ function cleanPeriod(period = '') {
 
 function generateTxt(cv, lang = 'en') {
   const T = {
-    en: { achievements: 'KEY ACHIEVEMENTS', skills: 'SKILLS', experience: 'EXPERIENCE', education: 'EDUCATION', languages: 'LANGUAGES', contacts: 'CONTACTS', about: 'ABOUT' },
-    ru: { achievements: 'КЛЮЧЕВЫЕ ДОСТИЖЕНИЯ', skills: 'НАВЫКИ', experience: 'ОПЫТ', education: 'ОБРАЗОВАНИЕ', languages: 'ЯЗЫКИ', contacts: 'КОНТАКТЫ', about: 'О СЕБЕ' },
+    en: { achievements: 'KEY ACHIEVEMENTS', skills: 'SKILLS', experience: 'EXPERIENCE', education: 'EDUCATION', languages: 'LANGUAGES', contacts: 'CONTACTS', about: 'PROFESSIONAL SUMMARY', availability: 'AVAILABILITY', projects: 'SELECTED AI & SECURITY PROJECTS' },
+    ru: { achievements: 'КЛЮЧЕВЫЕ ДОСТИЖЕНИЯ', skills: 'НАВЫКИ', experience: 'ОПЫТ', education: 'ОБРАЗОВАНИЕ', languages: 'ЯЗЫКИ', contacts: 'КОНТАКТЫ', about: 'О СЕБЕ', availability: 'ДОСТУПНОСТЬ', projects: 'ПРОЕКТЫ' },
   };
   const tr = T[lang] ?? T.en;
 
@@ -70,6 +82,15 @@ function generateTxt(cv, lang = 'en') {
   lines.push('');
 
   if (cv.summary) { lines.push(cv.summary.trim()); lines.push(''); }
+
+  if (cv.availability || cv.location || cv.work_permit) {
+    lines.push(hr); lines.push(tr.availability); lines.push(hr);
+    if (cv.availability) lines.push(cv.availability);
+    if (cv.location) lines.push(cv.location);
+    if (cv.work_permit) lines.push(cv.work_permit);
+    if (cv.timezone) lines.push(cv.timezone);
+    lines.push('');
+  }
 
   if (cv.contacts?.length) {
     lines.push(hr); lines.push(tr.contacts); lines.push(hr);
@@ -89,6 +110,15 @@ function generateTxt(cv, lang = 'en') {
       const group = typeof s === 'string' ? null : s.group;
       const items = typeof s === 'string' ? [s] : (s.items ?? []);
       lines.push(group ? `${group}: ${items.join(', ')}` : items.join(', '));
+    }
+    lines.push('');
+  }
+
+  if (cv.projects?.length) {
+    lines.push(hr); lines.push(tr.projects); lines.push(hr);
+    for (const p of cv.projects) {
+      lines.push(`${p.name}${p.category ? `: ${p.category}` : ''}`);
+      if (p.description) lines.push(`  ${p.description.trim()}`);
     }
     lines.push('');
   }
@@ -151,8 +181,8 @@ function bullet(text) {
 
 function generateDocx(cv, lang = 'en') {
   const T = {
-    en: { about: 'About', achievements: 'Key Achievements', skills: 'Skills', experience: 'Experience', education: 'Education', languages: 'Languages' },
-    ru: { about: 'О себе', achievements: 'Ключевые достижения', skills: 'Навыки', experience: 'Опыт', education: 'Образование', languages: 'Языки' },
+    en: { about: 'Professional Summary', achievements: 'Key Highlights & Recognition', skills: 'Core Technical Expertise', experience: 'Professional Experience', education: 'Education', languages: 'Languages', projects: 'Selected AI & Security Projects' },
+    ru: { about: 'О себе', achievements: 'Ключевые достижения', skills: 'Навыки', experience: 'Опыт', education: 'Образование', languages: 'Языки', projects: 'Проекты' },
   };
   const tr = T[lang] ?? T.en;
 
@@ -172,6 +202,17 @@ function generateDocx(cv, lang = 'en') {
       new Paragraph({
         children: [new TextRun({ text: cv.title, size: 24, color: TEXT })],
         spacing: { after: 160 },
+      }),
+    );
+  }
+
+  // ── Availability: location and work permit, one muted line under the title ──
+  const availability = [cv.location, cv.work_permit].filter(Boolean).join(' | ');
+  if (availability) {
+    children.push(
+      new Paragraph({
+        children: [new TextRun({ text: availability, size: 20, color: MUTED })],
+        spacing: { after: 120 },
       }),
     );
   }
@@ -232,6 +273,30 @@ function generateDocx(cv, lang = 'en') {
       );
     }
     children.push(p('', 80));
+  }
+
+  // ── Selected projects ──
+  if (cv.projects?.length) {
+    children.push(heading(tr.projects));
+    for (const p of cv.projects) {
+      children.push(
+        new Paragraph({
+          children: [
+            new TextRun({ text: p.name ?? '', bold: true, size: 21, color: ACCENT }),
+            ...(p.category ? [new TextRun({ text: ` — ${p.category}`, size: 19, color: ACCENT })] : []),
+          ],
+          spacing: { before: 100, after: 20 },
+        }),
+      );
+      if (p.description) {
+        children.push(
+          new Paragraph({
+            children: [new TextRun({ text: p.description.trim(), size: 20, color: MUTED })],
+            spacing: { after: 40 },
+          }),
+        );
+      }
+    }
   }
 
   // ── Experience ──
@@ -373,7 +438,7 @@ async function main() {
   for (const file of files) {
     const suffix = file.replace('.yaml', '');        // en, ru, en_devops, ru_gamedev …
     const lang   = suffix.split('_')[0];             // en, ru
-    const cv     = loadYaml(file);
+    const cv     = { ...loadYaml(file), projects: loadProjects(lang) };
 
     const txt     = generateTxt(cv, lang);
     const txtPath = path.join(OUTPUT_DIR, `resume_${suffix}.txt`);

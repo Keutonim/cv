@@ -1,6 +1,7 @@
 # Keutonim's CV
 
-Personal CV site of **Anton Pichugin** — AI Systems Engineer | Agentic AI | AI Security.
+Personal CV site of **Anton Pichugin** — AI Security Engineer | Agentic AI & MCP Systems Architect.
+Open to EU Relocation & Remote (B2B Ready).
 Built on top of [CV Hub](https://github.com/KeeGooRoomiE/cv_hub) (MIT), heavily customized:
 single-section layout, dark/light theme toggle, EN-only.
 
@@ -10,6 +11,11 @@ single-section layout, dark/light theme toggle, EN-only.
 - Projects: `src/content/showcase/projects_en.yaml`
 - Site settings: `src/content/site/site.yml`
 - Themes: `src/styles/themes/dark.css`, `light.css` (tokens override `src/styles/global.css`)
+- Cover letter: `templates/cover-letter.en.md` (placeholder template, not served by the site)
+- Cover letter: `templates/cover-letter.en.md` (placeholder template, not served by the site)
+- Cover letter: `templates/cover-letter.en.md` (placeholder template, not served by the site)
+- Cover letter: `templates/cover-letter.en.md` (placeholder template, not served by the site)
+- Cover letter: `templates/cover-letter.en.md` (placeholder template, not served by the site)
 
 ## Commands
 

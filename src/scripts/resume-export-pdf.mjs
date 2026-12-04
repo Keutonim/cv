@@ -33,12 +33,12 @@ const FILES = [
 
 const T = {
   en: {
-    about:        'About me',
-    achievements: 'Key Achievements',
-    skills:       'Skills',
-    experience:   'Experience',
-    education:    'Education',
+    about:        'Professional Summary',
+    achievements: 'Key Highlights & Recognition',
+    skills:       'Core Technical Expertise',
+    experience:   'Professional Experience',
     languages:    'Languages',
+    projects:     'Selected AI & Security Projects',
   },
   ru: {
     about:        'Обо мне',
@@ -47,6 +47,7 @@ const T = {
     experience:   'Опыт',
     education:    'Образование',
     languages:    'Языки',
+    projects:     'Проекты',
   },
 };
 
@@ -58,6 +59,18 @@ const esc = (v) => String(v ?? '')
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;')
   .replace(/'/g, '&#39;');
+
+// Selected projects live in the showcase collection (sorted by `order`), not in
+// the CV YAML: the exports read them next to the CV so the PDF/DOCX follow the
+// same section order as the site. Missing file means no projects section.
+function loadProjects(lang) {
+  const file = path.join(ROOT, 'src/content/showcase', `projects_${lang}.yaml`);
+  if (!fs.existsSync(file)) return [];
+  const parsed = parse(fs.readFileSync(file, 'utf8'));
+  return [...(parsed?.projects ?? [])]
+    .filter((p) => p && p.name && !p.archived)
+    .sort((a, b) => (Number(a.order) || 9999) - (Number(b.order) || 9999));
+}
 
 function ensureDir(dir) {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -82,6 +95,11 @@ function html(cv, lang = 'en') {
   const contactsHtml = (cv.contacts ?? [])
     .map(c => `<div class="contact-row"><a href="${esc(c.url)}">${esc(c.label)}</a></div>`)
     .join('');
+
+  /* ── Availability: location and work permit, under the title ── */
+  const availability = [cv.location, cv.work_permit].filter(Boolean).join(' | ');
+  const availabilityHtml = availability ? `
+    <div class="cv-availability">${esc(availability)}</div>` : '';
 
   /* ── Education ── */
   const educationHtml = (cv.education ?? []).length ? `
@@ -143,6 +161,21 @@ function html(cv, lang = 'en') {
       </ul>
     </section>` : '';
 
+  /* ── Selected projects ── */
+  const projectsHtml = (cv.projects ?? []).length ? `
+    <section class="content-section">
+      <h2>${tr.projects ?? T.en.projects}</h2>
+      ${(cv.projects ?? []).map(p => `
+        <div class="exp-entry proj-entry">
+          <div class="exp-lead">
+            <div class="exp-header">
+              <div class="exp-company">${esc(p.name)}${p.category ? ` <span class="exp-role">— ${esc(p.category)}</span>` : ''}</div>
+            </div>
+          </div>
+          ${p.description ? `<ul class="bullets"><li>${esc(p.description.trim())}</li></ul>` : ''}
+        </div>`).join('')}
+    </section>` : '';
+
   /* ── Experience ── */
   const experienceHtml = (cv.experience ?? []).length ? `
     <section class="content-section">
@@ -186,13 +219,13 @@ function html(cv, lang = 'en') {
 
     body {
       font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-size: 9.5pt;
+      font-size: 9pt;
       font-weight: 400;
       color: var(--text);
       background: #fff;
       display: grid;
       grid-template-columns: 66mm 1fr;
-      line-height: 1.5;
+      line-height: 1.4;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -222,6 +255,14 @@ function html(cv, lang = 'en') {
       color: var(--text);
       margin-bottom: 12px;
       line-height: 1.4;
+    }
+
+    /* Availability line under the title */
+    .cv-availability {
+      font-size: 8.5pt;
+      color: var(--muted);
+      margin: -6px 0 12px;
+      line-height: 1.45;
     }
 
     /* Contacts: label only as link */
@@ -313,7 +354,7 @@ function html(cv, lang = 'en') {
       flex-direction: column;
     }
 
-    .content-section { margin-bottom: 13px; }
+    .content-section { margin-bottom: 9px; }
 
     /* Section titles — bigger, black, thicker divider */
     .content-section h2 {
@@ -327,13 +368,18 @@ function html(cv, lang = 'en') {
 
     /* Summary */
     .summary-text {
-      font-size: 9.5pt;
+      font-size: 9pt;
       color: #333;
-      line-height: 1.6;
+      line-height: 1.45;
     }
 
     /* Experience */
-    .exp-entry { margin-bottom: 11px; }
+    .exp-entry { margin-bottom: 7px; }
+
+    /* Projects: tighter than experience entries, no period on the right */
+    .proj-entry { margin-bottom: 3px; break-inside: avoid; }
+
+    .proj-entry .exp-company { font-size: 9.5pt; }
 
     /* Only header stays glued to first bullet on page break */
     .exp-lead { break-inside: avoid; }
@@ -382,10 +428,10 @@ function html(cv, lang = 'en') {
     }
 
     .bullets li {
-      font-size: 9pt;
+      font-size: 8.5pt;
       color: #333;
-      margin-bottom: 2px;
-      line-height: 1.5;
+      margin-bottom: 1px;
+      line-height: 1.4;
     }
 
     .bullets li::marker {
@@ -400,6 +446,7 @@ function html(cv, lang = 'en') {
   <div class="sidebar">
     <div class="cv-name">${esc(cv.name)}</div>
     <div class="cv-title">${esc(cv.title)}</div>
+    ${availabilityHtml}
 
     ${contactsHtml}
     ${educationHtml}
@@ -411,6 +458,7 @@ function html(cv, lang = 'en') {
   <div class="content">
     ${aboutHtml}
     ${achievementsHtml}
+    ${projectsHtml}
     ${experienceHtml}
   </div>
 
@@ -425,6 +473,8 @@ function html(cv, lang = 'en') {
 // out flat instead of sidebar + content.
 function htmlAts(cv, lang = 'en') {
   const tr = T[lang] ?? T.en;
+
+  const availability = [cv.location, cv.work_permit].filter(Boolean).join(' | ');
 
   const contactsHtml = (cv.contacts ?? []).length ? `
     <div class="contacts">
@@ -451,6 +501,16 @@ function htmlAts(cv, lang = 'en') {
     <section class="section">
       <h2>${tr.achievements}</h2>
       <ul>${(cv.achievements ?? []).map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+    </section>` : '';
+
+  const projectsHtml = (cv.projects ?? []).length ? `
+    <section class="section">
+      <h2>${tr.projects ?? T.en.projects}</h2>
+      ${(cv.projects ?? []).map(p => `
+        <div class="entry">
+          <p class="entry-head"><strong>${esc(p.name)}</strong>${p.category ? ` — ${esc(p.category)}` : ''}</p>
+          ${p.description ? `<p>${esc(p.description.trim())}</p>` : ''}
+        </div>`).join('')}
     </section>` : '';
 
   const experienceHtml = (cv.experience ?? []).length ? `
@@ -493,7 +553,7 @@ function htmlAts(cv, lang = 'en') {
 
     body {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 11pt;
+      font-size: 10.5pt;
       font-weight: 400;
       color: #1a1a1a;
       background: #fff;
@@ -520,7 +580,12 @@ function htmlAts(cv, lang = 'en') {
 
     .contacts .sep { margin: 0 6px; }
 
-    .section { margin-top: 16px; }
+    .cv-availability {
+      margin-top: 4px;
+      font-size: 10.5pt;
+    }
+
+    .section { margin-top: 12px; }
 
     .section h2 {
       font-size: 13pt;
@@ -534,23 +599,25 @@ function htmlAts(cv, lang = 'en') {
 
     .section p { margin-bottom: 4px; }
 
-    .skill-line { font-size: 11pt; }
+    .skill-line { font-size: 10.5pt; }
 
-    .entry { margin-bottom: 10px; }
+    .entry { margin-bottom: 7px; }
     .entry-head { break-inside: avoid; }
     .entry-stack { font-style: italic; color: #333; font-size: 10.5pt; }
 
-    ul { padding-left: 18px; margin: 3px 0 6px; }
-    li { font-size: 11pt; margin-bottom: 2px; }
+    ul { padding-left: 18px; margin: 2px 0 4px; }
+    li { font-size: 10.5pt; margin-bottom: 1px; }
   </style>
 </head>
 <body>
   <div class="cv-name">${esc(cv.name)}</div>
   <div class="cv-title">${esc(cv.title)}</div>
+  ${availability ? `<div class="cv-availability">${esc(availability)}</div>` : ''}
   ${contactsHtml}
   ${aboutHtml}
   ${skillsHtml}
   ${achievementsHtml}
+  ${projectsHtml}
   ${experienceHtml}
   ${educationHtml}
   ${languagesHtml}
@@ -573,7 +640,7 @@ async function run() {
   for (const file of files) {
     const suffix  = file.replace('.yaml', '');
     const lang    = suffix.split('_')[0];
-    const cv      = loadYaml(file);
+    const cv      = { ...loadYaml(file), projects: loadProjects(lang) };
     const content = html(cv, lang);
 
     await page.setContent(content, { waitUntil: 'networkidle' });
